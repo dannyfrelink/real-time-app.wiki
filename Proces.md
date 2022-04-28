@@ -16,5 +16,7 @@ Verder kregen wij ook de opdracht om te werken aan Data Modeling. Wat dit precie
 ### Data Modeling
 ![Data Modeling](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/data-modeling.jpg)
 
+Wanneer dit allemaal klaar was, had ik nog wat tijd over om ook aan mijn code te werken. Ik begon met het ophalen van de data uit mijn gekozen API, zodat ik wist hoe deze data eruit zag. Vervolgens ging ik verder met het weergeven van de data op mijn pagina. Toen alle content op de pagina stond, kon ik ook nog werken aan de styling van mijn spel. Tot slot heb ik ook nog gewerkt aan de functionaliteiten van mijn spel door de kaarten te tonen wanneer de gebruiker koos voor hoger of lager. Vervolgens verwijder ik de oude kaart, zodat er verder gespeeld kan worden.
+
 ## Bronnen:
 https://www.ibm.com/cloud/learn/data-modeling
