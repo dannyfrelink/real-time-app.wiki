@@ -51,7 +51,9 @@ Ik kijk verschillende tutorials over hoe je moet werken met rooms, maar merk dat
     })
 ```
 
-Een belangrijke functionaliteit voor mijn applicatie is dat de gebruikers telkens pas hoger of lager kunnen kiezen wanneer zij de beurt hebben gekregen. Ik moet er dus voor zorgen dat wanneer het spel begint, de eerste gebruiker de beurt heeft. Wanneer hij of zij de keuze heeft gemaakt, is zijn of haar beurt voorbij en is de volgende gebruiker aan de beurt. De eerste gebruiker heeft nu niet meer de mogelijkheid om op de knoppen te klikken.
+Een belangrijke functionaliteit voor mijn applicatie is dat de gebruikers telkens pas hoger of lager kunnen kiezen wanneer zij de beurt hebben gekregen. Ik moet er dus voor zorgen dat wanneer het spel begint, de eerste gebruiker de beurt heeft. Wanneer hij of zij de keuze heeft gemaakt, is zijn of haar beurt voorbij en is de volgende gebruiker aan de beurt. De eerste gebruiker heeft nu niet meer de mogelijkheid om op de knoppen te klikken. Om hiervoor te zorgen, moet ik alle gebruikers met een connectie aan een array toevoegen. Vervolgens moet ik door deze array heen loopen om iedereen om de beurt een beurt te geven.
+
+Helaas gaat er van alles compleet verkeerd en krijg ik het niet voor elkaar om de gebruikers fatsoenlijk in een array te krijgen. Ik besluit wederom naar Justus te stappen en ook tot zijn verbazing, is er iets geks aan de hand. Ieder tabblad zou een aparte socket connectie moeten maken en wanneer dit tabblad wordt refresht, zou het dezelfde `socket.id` behouden. Echter geeft mijn applicatie bij iedere keer refreshen telkens een nieuwe socket.id terug. Ook worden er bij de eerste refresh op de pagina meerdere socket verbindingen weergegeven. Dit houdt dus in dat wanneer ik de socket.id's toe wil voegen aan de array voor gebruikers, ik ook de onzinnige id's in mijn array krijg.
 
 ## Bronnen:
 * https://www.ibm.com/cloud/learn/data-modeling
