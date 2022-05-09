@@ -18,5 +18,45 @@ Verder kregen wij ook de opdracht om te werken aan Data Modeling. Wat dit precie
 
 Wanneer dit allemaal klaar was, had ik nog wat tijd over om ook aan mijn code te werken. Ik begon met het ophalen van de data uit mijn gekozen API, zodat ik wist hoe deze data eruit zag. Vervolgens ging ik verder met het weergeven van de data op mijn pagina. Toen alle content op de pagina stond, kon ik ook nog werken aan de styling van mijn spel. Tot slot heb ik ook nog gewerkt aan de functionaliteiten van mijn spel door de kaarten te tonen wanneer de gebruiker koos voor hoger of lager. Vervolgens verwijder ik de oude kaart, zodat er verder gespeeld kan worden.
 
+## Week 3:
+
+In deze week probeer ik alle functionele onderdelen van mijn applicatie werkend te krijgen. Voor nu werkt mijn hoger/lager spel eigenlijk alleen als je dit in je eentje speelt, maar je wilt dit uiteraard in grotere groepen kunnen spelen. Ik ga nadenken over wat de beste groepsgrootte zal zijn voor het spelen van hoger/lager. Ik kom uit op een maximale grootte van 4 personen. Om deze maximale hoeveelheid mee te geven, wil ik gebruik gaan maken van `rooms` van `socket.io`. Ik heb nog geen idee hoe dit werkt dus ik begin met het één en ander hierover op te zoeken.
+
+Ik kijk verschillende tutorials over hoe je moet werken met rooms, maar merk dat ik de theorie lastig te begrijpen vind. Doordat ik het niet goed begrijp door er alleen naar te kijken, besluit ik om mee te typen en het direct toe te passen op mijn project. Ik kom er gauw achter dat dit toch lastiger is dan ik dacht. Uiteraard kan je niet klakkeloos alles overtypen uit de tutorials, aangezien het niet hetzelfde project is. Hierdoor moet ik zelf de theorie van rooms gaan toepassen, maar zoals ik eerder al aangaf, begrijp ik hier weinig van. Ik besluit om hulp te vragen aan Justus en hij geeft aan dat ik beter eerst kan proberen om de theorie goed te begrijpen, voordat ik het toepas op mijn project. Aangezien ik al in de laatste week zit, besluit ik om rooms voor nu te laten zitten en mij te focussen op het werkend maken van mijn applicatie voor meerdere spelers (zonder een maximale hoeveelheid).
+
+### Voorbeeld probeersel Socket Rooms:
+
+```js
+    socket.on('join-room', () => {
+        socket.join(room)
+    })
+
+    socket.on('new-user', (username) => {
+        if (counterUsers > 4) {
+            counterRooms++
+            counterUsers = 1
+        }
+        room = `room${counterRooms}`
+        const user = {
+            [counterRooms]: {
+                [counterUsers]: {
+                    username,
+                    id: socket.id
+                }
+            }
+        }
+        users.push(user)
+        socket.to(room).emit('joined-room', users)
+        counterUsers++
+    })
+```
+
+Een belangrijke functionaliteit voor mijn applicatie is dat de gebruikers telkens pas hoger of lager kunnen kiezen wanneer zij de beurt hebben gekregen. Ik moet er dus voor zorgen dat wanneer het spel begint, de eerste gebruiker de beurt heeft. Wanneer hij of zij de keuze heeft gemaakt, is zijn of haar beurt voorbij en is de volgende gebruiker aan de beurt. De eerste gebruiker heeft nu niet meer de mogelijkheid om op de knoppen te klikken.
+
 ## Bronnen:
-https://www.ibm.com/cloud/learn/data-modeling
+* https://www.ibm.com/cloud/learn/data-modeling
+
+#### tutorials rooms:
+* https://www.youtube.com/watch?v=xlHP13tWnuc
+* https://www.youtube.com/watch?v=NwHq1-FkQpU
+* https://www.youtube.com/watch?v=o8x-nLc-V4o&t=647s
