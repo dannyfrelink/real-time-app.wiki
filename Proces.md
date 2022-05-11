@@ -130,14 +130,8 @@ Object.entries(sortedUsers)
     });
 ```
 
-## Bronnen:
-* https://www.ibm.com/cloud/learn/data-modeling
+### Data Modeling v2:
 
-#### tutorials rooms:
-* https://www.youtube.com/watch?v=xlHP13tWnuc
-* https://www.youtube.com/watch?v=NwHq1-FkQpU
-* https://www.youtube.com/watch?v=o8x-nLc-V4o&t=647s
+We kregen de opdracht om opnieuw een Data Modeling te maken van onze applicatie. Dit keer is het de bedoeling dat deze een stuk dieper ingaat op het dataverkeer van jouw applicatie. Hiervoor heb ik mijn applicatie als eerst opgesplitst in drie onderdelen, namelijk de client, de server en de API. Vervolgens ben ik gaan weergeven wat voor interactie er tussen deze onderdelen plaatsvind. Wanneer dit klaar was ben ik gaan weergeven wat de opgeslagen data is na dit data verkeer. Tot slot ben ik de interactie van de client gaan weergeven. Om duidelijk te maken wat wat is, heb ik een kleine legenda toegevoegd om dit te verduidelijken.
 
-#### Sort users:
-
-https://stackoverflow.com/questions/1069666/sorting-object-property-by-values
+![Data Modeling v2](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/data-modeling-v2.jpg)
