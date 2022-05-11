@@ -55,6 +55,81 @@ Een belangrijke functionaliteit voor mijn applicatie is dat de gebruikers telken
 
 Helaas gaat er van alles compleet verkeerd en krijg ik het niet voor elkaar om de gebruikers fatsoenlijk in een array te krijgen. Ik besluit wederom naar Justus te stappen en ook tot zijn verbazing, is er iets geks aan de hand. Ieder tabblad zou een aparte socket connectie moeten maken en wanneer dit tabblad wordt refresht, zou het dezelfde `socket.id` behouden. Echter geeft mijn applicatie bij iedere keer refreshen telkens een nieuwe socket.id terug. Ook worden er bij de eerste refresh op de pagina meerdere socket verbindingen weergegeven. Dit houdt dus in dat wanneer ik de socket.id's toe wil voegen aan de array voor gebruikers, ik ook de onzinnige id's in mijn array krijg.
 
+Na lang vechten met dit probleem, krijg ik uiteindelijk het voor elkaar om de users in een object te krijgen. Het belangrijkste hierbij is dat ik er nu voor zorg dat de users verwijderd worden als de socket disconnect. Aangezien de socket meerdere keren connect en disconnect, werden er telkens meerdere toegevoegd. Door de users die disconnecten weer te verwijderen, blijven alleen de users die nog actief zijn in mijn object over.
+
+Met alle users in een object kan ik eindelijk beginnen aan het om de beurt de beurt geven aan alle users. Hiervoor maak ik gebruik van een counter die telkens na het maken van een keuze tussen hoger of lager, de counter 1 omhoog gaat. Wanneer de counter gelijk is aan het aantal users op dat moment, wordt de counter gereset. Hierdoor komt de eerste user in het object weer opnieuw aan de beurt. Op het einde geef ik de speler die op dit moment aan de beurt is mee aan een `io.emit`, zodat ik deze client-side tot mijn beschikking heb. Hieronder is de code te zien van mijn counter.
+
+```js
+socket.on('pass-turn', () => {
+    turn += 1;
+    if (turn === Object.keys(users).length) {
+        turn = 0;
+    }
+    io.emit('turn', Object.keys(users)[turn]);
+});
+```
+
+Zoals ik al zei, heb ik nu de speler die aan de beurt is, client-side tot mijn beschikking. Dit zorgt ervoor dat ik de buttons kan disabelen voor de spelers die niet aan de beurt zijn. Dit doe ik door te kijken of het `id` van de speler die aan de beurt is, gelijk is aan de `socket.id` van de browser waar je in speelt. Als dit zo is, is de speler aan de beurt en anders moet de user op zijn of haar beurt wachten. Hieronder is de code voor deze check te vinden.
+
+```js
+socket.on('turn', (id) => {
+    if (socket.id !== id) {
+        headerText.textContent = 'Please wait for your opponents turn';
+        higherLowerButtons.forEach(button => {
+            button.disabled = true;
+        });
+    } else {
+        headerText.textContent = 'Time to make your guess';
+        higherLowerButtons.forEach(button => {
+            button.disabled = false
+        });
+    }
+}
+```
+
+Aangezien hoger of lager een spel is waarbij je het goed of fout kan hebben, is een vorm van een puntensysteem handig om toe te voegen. Hiervoor voeg ik een check toe waarbij gekeken wordt of de gemaakte keuze correct of incorrect is. Wanneer de keuze correct is, wordt er een punt toegevoegd aan de user die de keuze heeft gemaakt. Wanneer het incorrect is, wordt er niks gedaan met de punten. Hieronder is de check en het toevoegen van de punten te vinden.
+
+```js
+socket.on('card-choice', (choice) => {
+    if (cardsData) {
+        const values = {
+            valueBase: cardsData[0].value,
+            valueGuess: cardsData[1].value
+        }
+        const correctGuess = (choice.choice === 'higher' && values.valueGuess >= values.valueBase) || (choice.choice === 'lower' && values.valueGuess <= values.valueBase);
+        if (correctGuess) {
+            Object.keys(users).filter(user => {
+                if (user == choice.id) {
+                    users[user]++;
+                }
+            });
+        }
+
+        cardsData.shift();
+        io.emit('card-choice', choice, cardsData, values);
+    }
+});
+```
+
+Om de scores voor de users zichtbaar te maken, vond ik het zinvol om een scorebord toe te voegen. Hiervoor heb ik een `ol` aangemaakt. Hierin  maak ik voor iedere user een `li` aan en zet ik hierin hun id en het aantal punten dat zij hebben. Doordat de gebruiker dit id niet zelf heeft gekozen, vermeld ik ook op het scherm welk id van hen is. In het scorebord zorg ik er ook voor dat hun score er meer uitspringt dan die van de tegenstanders. Aangezien een scorebord vaak van hoog naar laag loopt, voeg ik ook nog een sortering toe van de users gebaseerd op het aantal punten wat zij hebben. Zo komt degene met de hoogste score ook daadwerkelijk op nummer 1.
+
+```js
+const sortedUsers = Object.entries(users)
+    .sort(([, a], [, b]) => b - a)
+    .reduce((r, [k, v]) => ({ ...r, [k]: v }), {});
+
+scoreboard.textContent = '';
+Object.entries(sortedUsers)
+    .forEach(user => {
+        const userScore = document.createElement('li');
+        userScore.textContent = `${user[0]}: ${user[1]}`;
+        if (user[0] === socket.id) {
+            userScore.classList.add('player');
+        }
+        scoreboard.appendChild(userScore);
+    });
+```
+
 ## Bronnen:
 * https://www.ibm.com/cloud/learn/data-modeling
 
@@ -62,3 +137,7 @@ Helaas gaat er van alles compleet verkeerd en krijg ik het niet voor elkaar om d
 * https://www.youtube.com/watch?v=xlHP13tWnuc
 * https://www.youtube.com/watch?v=NwHq1-FkQpU
 * https://www.youtube.com/watch?v=o8x-nLc-V4o&t=647s
+
+#### Sort users:
+
+https://stackoverflow.com/questions/1069666/sorting-object-property-by-values
