@@ -130,8 +130,45 @@ Object.entries(sortedUsers)
     });
 ```
 
+Uiteraard komt er aan ieder spel uiteindelijk een eind en moet er dus een winnaar bekend gemaakt worden. Voor mijn applicatie zijn er 52 kaarten. Wanneer deze 52 kaarten op zijn, is het spel dus afgelopen. Op dat moment krijgen de spelers een pop-up in hun scherm te zien waarin staat of zij hebben gewonnen of verloren. Dit wilde ik eerst doen door de nummer 1 op het scorebord te pakken. Echter kan het ook zijn dat meerdere spelers hetzelfde aantal punten hebben en dus gelijk spelen. In dit geval moeten deze allemaal de tekst krijgen dat zij hebben gewonnen. Iedereen met een lagere score krijgt bericht van dat zij hebben verloren. Ook voeg ik een `play again` knop toe waarmee de gebruikers gemakkelijk weer een nieuw spel kunnen beginnen.
+
+### Sever side:
+```js
+if (cardsData.length === 1) {
+    io.emit('game-finished', sortedUsers);
+    fetchCards();
+}
+```
+
+### Client side:
+```js
+socket.on('game-finished', scores => {
+    finishPopUp.classList.remove('hidden');
+    scoreKeys = Object.keys(scores);
+    scoreValues = Object.values(scores);
+
+    scoreKeys.forEach(key => {
+        if (scores[key] === scoreValues[0]) {
+            if (socket.id === key) {
+                finishedMessageTitle.textContent = 'Yess! You totally rocked this game!';
+            }
+        }
+    });
+});
+```
+
+Ik merk ook dat er nog een paar dingen niet helemaal zijn zoals ik ze wil hebben. Zo heb ik na het begin helemaal niks meer veranderd aan het startscherm. Voor nu liet ik de gebruikers hun naam invullen. Echter gebruik ik deze nergens en dus besluit ik om gewoon een titel en startknop op het beginscherm te zetten. Ook wil ik de spelers feedback geven van de gemaakte keuze tussen hoger of lager. Anders heeft de tegenstander namelijk geen idee of de tegenstander voor hoger of lager heeft gekozen. Tot slot voeg ik nog wat styling toe aan mijn disabled buttons, zodat de gebruiker beter begrijpt dat het niet hun beurt is.
+
 ### Data Modeling v2:
 
 We kregen de opdracht om opnieuw een Data Modeling te maken van onze applicatie. Dit keer is het de bedoeling dat deze een stuk dieper ingaat op het dataverkeer van jouw applicatie. Hiervoor heb ik mijn applicatie als eerst opgesplitst in drie onderdelen, namelijk de client, de server en de API. Vervolgens ben ik gaan weergeven wat voor interactie er tussen deze onderdelen plaatsvind. Wanneer dit klaar was ben ik gaan weergeven wat de opgeslagen data is na dit data verkeer. Tot slot ben ik de interactie van de client gaan weergeven. Om duidelijk te maken wat wat is, heb ik een kleine legenda toegevoegd om dit te verduidelijken.
 
 ![Data Modeling v2](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/data-modeling-v2.jpg)
+
+### Eindproduct:
+
+![Beginscherm](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/home-screen.png)
+![Spel scherm 1](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/game1.png)
+![Spel scherm 2](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/game2.png)
+![Einde pop-up (gewonnen)](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/won-message.png)
+![Einde pop-up (verloren)](https://github.com/dannyfrelink/real-time-app/blob/main/public/images/lost-message.png)
